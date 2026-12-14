@@ -5,8 +5,8 @@ go 1.27
 require (
 	filippo.io/age v1.4.0
 	filippo.io/hpke v0.4.0
-	github.com/smartcard-go/clikit v0.0.0-20261211094228-284ea82229ea
-	github.com/smartcard-go/ctap v0.0.0-20261211142218-4db09ff35a58
+	github.com/smartcard-go/clikit v0.0.0-20261214100715-a43ac227bb85
+	github.com/smartcard-go/ctap v0.0.0-20261214142906-5124b6b38b18
 	github.com/smartcard-go/hid v0.0.0-20261211141821-c3dc91b4d61b
 	github.com/smartcard-go/pcsc v0.0.3-0.20261210092439-16830a802d00
 	github.com/spf13/cobra v1.10.2
