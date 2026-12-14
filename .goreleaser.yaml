@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: age-plugin-fido2
+
+before:
+  hooks:
+    - sh -c 'mkdir -p dist/completions && go run ./cmd/age-plugin-fido2 completion bash > dist/completions/age-plugin-fido2.bash && go run ./cmd/age-plugin-fido2 completion zsh > dist/completions/_age-plugin-fido2 && go run ./cmd/age-plugin-fido2 completion fish > dist/completions/age-plugin-fido2.fish'
+
+builds:
+  - id: age-plugin-fido2
+    main: ./cmd/age-plugin-fido2
+    binary: age-plugin-fido2
+    ldflags:
+      - -s -w
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - arm64
+      - amd64
+
+archives:
+  - formats: [tar.gz]
+    files:
+      - LICENSE
+      - README.md
+      - src: dist/completions/*
+        dst: completions
+        strip_parent: true
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+nfpms:
+  - &package
+    id: deb
+    ids: [age-plugin-fido2]
+    package_name: age-plugin-fido2
+    file_name_template: "{{ .PackageName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+    maintainer: Christopher Lillthors <2980023+christopherL91@users.noreply.github.com>
+    vendor: smartcard-go
+    homepage: https://github.com/smartcard-go/age-plugin-fido2
+    description: |-
+      Post-quantum age encryption plugin for FIDO2 CTAP2 security keys.
+
+      age-plugin-fido2 uses CTAP2 hmac-secret with ML-KEM-768 + P-256
+      hybrid recipients (age1tagpq1...) on any vendor-neutral FIDO2 token.
+    license: MIT
+    section: utils
+    formats: [deb]
+    recommends: [age]
+    contents:
+      - src: LICENSE
+        dst: /usr/share/doc/age-plugin-fido2/LICENSE
+        type: license
+      - src: dist/completions/age-plugin-fido2.bash
+        dst: /usr/share/bash-completion/completions/age-plugin-fido2
+      - src: dist/completions/_age-plugin-fido2
+        dst: /usr/share/zsh/vendor-completions/_age-plugin-fido2
+      - src: dist/completions/age-plugin-fido2.fish
+        dst: /usr/share/fish/vendor_completions.d/age-plugin-fido2.fish
+  - <<: *package
+    id: rpm
+    formats: [rpm]
+    recommends: [age]
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: smartcard-go
+    name: age-plugin-fido2
+  footer: >-
+
+    ---
+
+    Released by [GoReleaser](https://github.com/goreleaser/goreleaser).
