@@ -173,13 +173,21 @@ func runPluginIdentityV1(t *testing.T, idStr string, ctStr string, pin string) (
 			_, _ = io.WriteString(inW, "-> ok\n\n")
 		case line == "-> done":
 			_ = inW.Close()
-		case strings.HasPrefix(line, "-> "):
+		case strings.HasPrefix(line, "-> msg"):
 			for sc.Scan() {
 				if len(sc.Text()) < 64 {
 					break
 				}
 			}
 			_, _ = io.WriteString(inW, "-> ok\n\n")
+		case strings.HasPrefix(line, "-> "):
+			// Unknown or GREASE stanza: drain body and reply unsupported per age-plugin v1.
+			for sc.Scan() {
+				if len(sc.Text()) < 64 {
+					break
+				}
+			}
+			_, _ = io.WriteString(inW, "-> unsupported\n\n")
 		}
 	}
 	return gotKey, errBuf.String(), <-done
