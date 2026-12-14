@@ -1,3 +1,5 @@
 /age-plugin-fido2
 coverage.out
 dist/
+
+.completions/

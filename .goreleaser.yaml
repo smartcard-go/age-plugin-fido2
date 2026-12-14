@@ -5,7 +5,7 @@ project_name: age-plugin-fido2
 
 before:
   hooks:
-    - sh -c 'mkdir -p dist/completions && go run ./cmd/age-plugin-fido2 completion bash > dist/completions/age-plugin-fido2.bash && go run ./cmd/age-plugin-fido2 completion zsh > dist/completions/_age-plugin-fido2 && go run ./cmd/age-plugin-fido2 completion fish > dist/completions/age-plugin-fido2.fish'
+    - sh -c 'mkdir -p .completions && go run ./cmd/age-plugin-fido2 completion bash > .completions/age-plugin-fido2.bash && go run ./cmd/age-plugin-fido2 completion zsh > .completions/_age-plugin-fido2 && go run ./cmd/age-plugin-fido2 completion fish > .completions/age-plugin-fido2.fish'
 
 builds:
   - id: age-plugin-fido2
@@ -28,7 +28,7 @@ archives:
     files:
       - LICENSE
       - README.md
-      - src: dist/completions/*
+      - src: .completions/*
         dst: completions
         strip_parent: true
     name_template: >-
@@ -64,11 +64,11 @@ nfpms:
       - src: LICENSE
         dst: /usr/share/doc/age-plugin-fido2/LICENSE
         type: license
-      - src: dist/completions/age-plugin-fido2.bash
+      - src: .completions/age-plugin-fido2.bash
         dst: /usr/share/bash-completion/completions/age-plugin-fido2
-      - src: dist/completions/_age-plugin-fido2
+      - src: .completions/_age-plugin-fido2
         dst: /usr/share/zsh/vendor-completions/_age-plugin-fido2
-      - src: dist/completions/age-plugin-fido2.fish
+      - src: .completions/age-plugin-fido2.fish
         dst: /usr/share/fish/vendor_completions.d/age-plugin-fido2.fish
   - <<: *package
     id: rpm
